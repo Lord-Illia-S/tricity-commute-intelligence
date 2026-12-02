@@ -25,9 +25,9 @@ def get_file_date(content: bytes, origin: str) -> str:
                     dates.append(row["date"].strip())
 
                 text_date = min(dates)
-    # to find the first date from which the zip file will be working
-    # the file has dated from 10 to 30 october for example, thats why we pick the min date
-    # to get the start value from which the data is valid
+                # to find the first date from which the zip file will be working
+                # the file has dated from 10 to 30 october for example, thats why we pick the min date
+                # to get the start value from which the data is valid
                 no_info = False
 
         if "feed_info.txt" in zf.namelist() and origin == "skm" and no_info:
