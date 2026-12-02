@@ -24,11 +24,10 @@ def get_file_date(content: bytes, origin: str) -> str:
                 for row in string_data1:
                     dates.append(row["date"].strip())
 
-                text_date = min(
-                    dates
-                )  # to find the first date from which the zip file will be working
-                # the file has dated from 10 to 30 october for example, thats why we pick the min date,
-                # to get the start value from which the data is valid
+                text_date = min(dates)
+    # to find the first date from which the zip file will be working
+    # the file has dated from 10 to 30 october for example, thats why we pick the min date
+    # to get the start value from which the data is valid
                 no_info = False
 
         if "feed_info.txt" in zf.namelist() and origin == "skm" and no_info:
@@ -36,7 +35,7 @@ def get_file_date(content: bytes, origin: str) -> str:
                 csv_text2 = io.TextIOWrapper(raw_bytes2, encoding="utf-8-sig", newline="")
                 string_data2 = csv.DictReader(csv_text2)
                 row = next(string_data2, None)
-                if row != None:
+                if row is not None:
                     text_date_str = (
                         row.get("feed_start_date") or ""
                     ).strip()  # it will not crush if there is no such value and will just put none
