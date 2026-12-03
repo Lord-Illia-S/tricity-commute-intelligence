@@ -9,3 +9,4 @@ select
     fetched_at
 from raw_gdansk_trip_updates
 
+
