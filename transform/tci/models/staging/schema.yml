@@ -18,7 +18,7 @@ models:
         tests:
           - not_null
           - accepted_values:
-              values: ['gdansk', 'gdyniaX']
+              values: ['gdansk', 'gdynia']
       - name: snapshot_date
         description: "Date of the static GTFS snapshot the row was read from."
 
