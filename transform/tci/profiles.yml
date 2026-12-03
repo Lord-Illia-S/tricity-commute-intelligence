@@ -5,3 +5,16 @@ tci:
       type: duckdb
       path: ../../data/tci.duckdb
       threads: 1
+    prod:
+      type: duckdb
+      path: ../../data/tci_prod.duckdb
+      threads: 1
+      extensions:
+        - httpfs
+      secrets:
+        - type: s3
+          key_id: "{{ env_var('R2_ACCESS_KEY_ID') }}"
+          secret: "{{ env_var('R2_SECRET_ACCESS_KEY') }}"
+          endpoint: "{{ env_var('R2_ENDPOINT').removeprefix('https://') }}"
+          region: auto
+          url_style: path
