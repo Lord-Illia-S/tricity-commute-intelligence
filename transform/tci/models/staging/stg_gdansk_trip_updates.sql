@@ -8,5 +8,3 @@ select
     null::timestamptz as scheduled_time,
     fetched_at
 from raw_gdansk_trip_updates
-
-
