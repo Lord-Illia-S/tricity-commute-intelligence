@@ -15,3 +15,8 @@ jobs:
       - run: uv run pre-commit run --all-files   # 4. ruff + other hooks
       - run: uv run ruff check .                 # 5. lint again (clear error output)
       - run: uv run pytest
+      - name: Copy fixture for dbt
+        run: mkdir -p data && cp test/fixtures/tci_sample.duckdb data/tci.duckdb
+      - name: dbt build
+        working-directory: transform/tci
+        run: uv run dbt build --profiles-dir .
