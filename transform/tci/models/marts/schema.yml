@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: fct_stop_delay
+    description: "Latest observed delay per city, trip, stop and service day (Europe/Warsaw), from Gdańsk and Gdynia live feeds."
+    columns:
+      - name: city
+        description: "Which city's feed the row comes from: gdansk or gdynia"
+        tests:
+          - not_null
+          - accepted_values:
+                values: ['gdansk', 'gdynia']
+      - name: trip_id
+        description: "ID of the trip"
+        tests: [not_null]
+      - name: route_id
+        description: "Route ID. Can be null for Gdańsk (empty in the feed)."
+      - name: stop_id
+        description: "ID of the stop"
+        tests: [not_null]
+      - name: stop_sequence
+        description: "Order of the stop within the trip. Null for Gdynia."
+      - name: delay_seconds
+        description: "Delay in seconds. Negative means early."
+        tests: [not_null]
+      - name: scheduled_time
+        description: "Planned time at the stop. Null for Gdańsk for now."
+      - name: service_day
+        description: "Local service date (Europe/Warsaw) of the observation."
+        tests: [not_null]
+      - name: observed_at
+        description: "The date when info was fetched."
+        tests: [not_null]
