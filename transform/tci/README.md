@@ -7,7 +7,7 @@ Try running the following commands:
 - dbt test
 
 ## Targets
-
+explanation
 `profiles.yml` has two targets. Run all commands from `transform/tci`.
 
 ### dev (default, no keys needed)
