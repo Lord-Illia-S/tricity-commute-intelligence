@@ -15,3 +15,18 @@ jobs:
       - run: uv run pre-commit run --all-files   # 4. ruff + other hooks
       - run: uv run ruff check .                 # 5. lint again (clear error output)
       - run: uv run pytest
+      - name: Copy fixture for dbt
+        run: mkdir -p data && cp test/fixtures/tci_sample.duckdb data/tci.duckdb
+      - name: Export static GTFS from fixture
+        run: |
+          mkdir -p data/static/gdansk/2026-11-01 data/static/gdynia/2026-11-01
+          uv run python -c "
+          import duckdb
+          c = duckdb.connect('data/tci.duckdb', read_only=True)
+          for city in ['gdansk', 'gdynia']:
+              for t in ['routes', 'stops', 'trips', 'stop_times']:
+                  c.execute(f\"copy raw_{city}_{t} to 'data/static/{city}/2026-11-01/{t}.txt' (header, delimiter ',')\")
+          "
+      - name: dbt build
+        working-directory: transform/tci
+        run: uv run dbt build --profiles-dir .

@@ -81,6 +81,22 @@ tests/           # tests
 docs/adr/        # architecture decision records
 ```
 
+## Run the pipeline locally (Dagster)
+
+From the repo root:
+
+```
+uv run dagster dev -f orchestration/definitions.py
+```
+
+Then open http://localhost:3000. The first start takes a minute while dbt parses the project.
+
+**Windows with Smart App Control:** SAC blocks grpc, so run Dagster through WSL with a separate Linux venv:
+
+```
+wsl -d Ubuntu -- bash -lc "UV_PROJECT_ENVIRONMENT=.venv-linux ~/.local/bin/uv run python -m dagster dev -f orchestration/definitions.py -h 0.0.0.0"
+```
+
 ## Data sources
 
 1. Gdansk static GTFS: https://ckan.multimediagdansk.pl/dataset/c24aa637-3619-4dc2-a171-a23eec8f2172/resource/30e783e4-2bec-4a7d-bb22-ee3e3b26ca96/download/gtfsgoogle.zip

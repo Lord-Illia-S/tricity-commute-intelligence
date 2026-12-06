@@ -7,4 +7,4 @@ select
     delay_seconds,
     theoretical_at as scheduled_time,
     fetched_at
-from raw_gdynia_delays
+from {{ raw_source('raw_gdynia_delays', 'gdynia') }}
