@@ -77,7 +77,7 @@ transform/       # dbt models
 orchestration/   # Dagster pipelines
 dashboard/       # Streamlit app
 notebooks/       # exploration
-tests/           # tests
+test/            # tests
 docs/adr/        # architecture decision records
 ```
 
