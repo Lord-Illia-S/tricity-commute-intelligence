@@ -37,4 +37,3 @@ left join gdansk_schedule as s
     and r.trip_id = s.trip_id
     and r.stop_sequence = s.stop_sequence
 where r.rn = 1
-
