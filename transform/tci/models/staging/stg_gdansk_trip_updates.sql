@@ -7,4 +7,4 @@ select
     arrival_delay as delay_seconds,
     null::timestamptz as scheduled_time,
     fetched_at
-from {{ raw_source('raw_gdansk_trip_updates', 'gdansk_trip_updates') }}
+from {{ raw_source('raw_gdansk_trip_updates', 'gdansk_trip_updates') }} where arrival_delay is not null
