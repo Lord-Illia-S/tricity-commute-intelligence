@@ -58,13 +58,22 @@ def trip_updates_to_table(files):
                         "route_id": tu.trip.route_id,
                         "stop_id": stu.stop_id,
                         "stop_sequence": stu.stop_sequence,
-                        "arrival_delay": stu.arrival.delay,
-                        "departure_delay": stu.departure.delay,
+                        "arrival_delay": _delay_or_none(stu, "arrival"),
+                        "departure_delay": _delay_or_none(stu, "departure"),
                         "fetched_at": fetched_at,
                     }
                 )
 
     return pyarrow.Table.from_pylist(rows)
+
+
+def _delay_or_none(stu, name):
+    if not stu.HasField(name):
+        return None
+    event = getattr(stu, name)
+    if not event.HasField("delay"):
+        return None
+    return event.delay
 
 
 def hhmm_to_utc(hhmm: str, ref: datetime) -> datetime:
