@@ -24,7 +24,7 @@ models:
         description: "Delay in seconds. Negative means early."
         tests: [not_null]
       - name: scheduled_time
-        description: "Planned time at the stop. Null for Gdańsk for now."
+        description: "Planned time at the stop."
       - name: service_day
         description: "Local service date (Europe/Warsaw) of the observation."
         tests: [not_null]
