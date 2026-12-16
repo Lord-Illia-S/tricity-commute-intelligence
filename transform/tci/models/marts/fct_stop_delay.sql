@@ -14,11 +14,16 @@ ranked as (
 
 gdansk_schedule as (
     select
-        trip_id,
-        stop_sequence,
-        arrival_time
-    from {{ ref('stg_stop_times') }} where city = 'gdansk'
-    qualify row_number() over (partition by trip_id, stop_sequence order by snapshot_date desc) = 1
+        s.trip_id,
+        s.stop_sequence,
+        s.arrival_time,
+        t.service_id
+    from {{ ref('stg_stop_times') }} as s
+    left join {{ ref('stg_trips') }} as t
+        on s.trip_id = t.trip_id
+        and s.city = t.city
+    where s.city = 'gdansk'
+    qualify row_number() over (partition by s.trip_id, s.stop_sequence order by s.snapshot_date desc, t.snapshot_date desc) = 1
 )
 
 select
@@ -28,7 +33,7 @@ select
     r.stop_id,
     r.stop_sequence,
     r.delay_seconds,
-    coalesce(r.scheduled_time, (r.service_day::timestamp + s.arrival_time::interval) at time zone 'Europe/Warsaw') as scheduled_time,
+    coalesce(r.scheduled_time, (strptime(right(s.service_id, 8), '%Y%m%d')::timestamp + s.arrival_time::interval) at time zone 'Europe/Warsaw') as scheduled_time,
     r.service_day,
     r.fetched_at as observed_at
 from ranked as r
